@@ -1,0 +1,26 @@
+
+# Frontend dependencies and build files
+FoodDeliveryFrontend/node_modules/
+FoodDeliveryFrontend/dist/
+
+# Backend compiled files
+FoodDeliveryBackend/out/
+FoodDeliveryBackend/target/
+
+# IDE settings
+.idea/
+.vscode/
+FoodDeliveryBackend/.idea/
+FoodDeliveryBackend/.smarttomcat/
+
+# Tomcat server configuration
+Servers/
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
