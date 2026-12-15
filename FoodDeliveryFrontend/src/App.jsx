@@ -1,5 +1,12 @@
 
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+  useNavigate
+} from 'react-router-dom'
 
 import Home from './Pages/Home'
 import Login from './Pages/Login'
@@ -7,9 +14,14 @@ import Signup from './Pages/Signup'
 import Menu from './Pages/Menu'
 import Cart from './Pages/Cart'
 import Orders from './Pages/Orders'
+import Profile from './Pages/Profile'
+
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 
 function AppContent() {
   const location = useLocation()
+  const navigate = useNavigate()
 
   const isAuthPage =
     location.pathname === '/login' ||
@@ -18,22 +30,30 @@ function AppContent() {
   if (isAuthPage) {
     return (
       <>
-        {/* Actual homepage remains behind the popup */}
+        {/* Homepage remains visible behind the authentication popup */}
         <Home />
 
-        {/* Background blur and overlay */}
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 px-4 py-4 backdrop-blur-sm">
+        {/* Background overlay */}
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/40 px-3 py-4 backdrop-blur-sm sm:px-6"
+          onClick={() => navigate('/')}
+        >
 
+          {/* Authentication popup */}
           <div
             role="dialog"
             aria-modal="true"
-            className="w-full max-w-md"
+            aria-label={location.pathname === '/login' ? 'Login' : 'Sign up'}
+            className="my-auto w-full max-w-md"
+            onClick={(event) => event.stopPropagation()}
           >
-            {location.pathname === '/login'
-              ? <Login />
-              : <Signup />}
-          </div>
+            {location.pathname === '/login' ? (
+              <Login />
+            ) : (
+              <Signup />
+            )}
 
+          </div>
         </div>
       </>
     )
@@ -42,10 +62,31 @@ function AppContent() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/menu/:restaurantId" element={<Menu />} />
-      <Route path="/cart" element={<Cart />} />
-      <Route path="/orders" element={<Orders />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+
+      <Route
+        path="/menu/:restaurantId"
+        element={<Menu />}
+      />
+
+      <Route
+        path="/cart"
+        element={<Cart />}
+      />
+
+      <Route
+        path="/orders"
+        element={<Orders />}
+      />
+
+      <Route
+        path="/profile"
+        element={<Profile />}
+      />
+
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
     </Routes>
   )
 }
@@ -54,6 +95,16 @@ function App() {
   return (
     <BrowserRouter>
       <AppContent />
+
+      {/* Global Toast Notifications */}
+      <ToastContainer
+        position="top-right"
+        autoClose={2500}
+        theme="light"
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+      />
     </BrowserRouter>
   )
 }
