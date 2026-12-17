@@ -1,8 +1,8 @@
 import { useParams, Link } from 'react-router-dom'
 import { FiArrowLeft, FiClock, FiStar, FiShoppingBag } from 'react-icons/fi'
-import Navbar from '../Components/Navbar'
-import Footer from '../Components/Footer'
-import FoodCard from '../Components/FoodCard'
+import Navbar from '../Components/layout/Navbar'
+import Footer from '../Components/layout/Footer'
+import FoodCard from '../Components/food/FoodCard'
 import { useState, useEffect } from 'react'
 
 const restaurantData = {

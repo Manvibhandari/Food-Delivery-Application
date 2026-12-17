@@ -1,5 +1,7 @@
+
 package com.tap.model;
 
+import java.sql.Date;
 import java.sql.Timestamp;
 
 public class User {
@@ -9,6 +11,9 @@ public class User {
     private String email;
     private String password;
     private String phone;
+    private String alternatePhone;
+    private Date dateOfBirth;
+    private String gender;
     private String address;
     private String role;
     private Timestamp createdDate;
@@ -17,11 +22,11 @@ public class User {
     private boolean isActive;
     private Timestamp updatedAt;
 
-    // 1. Zero-parameter constructor
+    // Zero-parameter constructor
     public User() {
     }
 
-    // 2. Parameterized constructor with ID
+    // Parameterized constructor with ID
     public User(int id, String name, String email, String password,
                 String phone, String address, String role,
                 Timestamp createdDate, Timestamp lastLoginDate,
@@ -41,7 +46,7 @@ public class User {
         this.updatedAt = updatedAt;
     }
 
-    // 3. Parameterized constructor without ID
+    // Parameterized constructor without ID
     public User(String name, String email, String password,
                 String phone, String address, String role,
                 Timestamp createdDate, Timestamp lastLoginDate,
@@ -60,7 +65,7 @@ public class User {
         this.updatedAt = updatedAt;
     }
 
-    // 4. Getters and Setters
+    // Getters and Setters
 
     public int getId() {
         return id;
@@ -100,6 +105,30 @@ public class User {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getAlternatePhone() {
+        return alternatePhone;
+    }
+
+    public void setAlternatePhone(String alternatePhone) {
+        this.alternatePhone = alternatePhone;
+    }
+
+    public Date getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(Date dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 
     public String getAddress() {
@@ -158,15 +187,16 @@ public class User {
         this.updatedAt = updatedAt;
     }
 
-    // 5. toString() method
     @Override
     public String toString() {
         return "User{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
                 ", phone='" + phone + '\'' +
+                ", alternatePhone='" + alternatePhone + '\'' +
+                ", dateOfBirth=" + dateOfBirth +
+                ", gender='" + gender + '\'' +
                 ", address='" + address + '\'' +
                 ", role='" + role + '\'' +
                 ", createdDate=" + createdDate +

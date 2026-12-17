@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FiArrowLeft, FiPackage, FiShoppingBag } from 'react-icons/fi'
-import Navbar from '../Components/Navbar'
-import Footer from '../Components/Footer'
+import Navbar from '../Components/layout/Navbar'
+import Footer from '../Components/layout/Footer'
 
 function Orders() {
   let orders = []

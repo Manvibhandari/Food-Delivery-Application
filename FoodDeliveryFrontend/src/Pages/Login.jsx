@@ -39,13 +39,12 @@ function Login() {
       const message = await response.text()
 
       if (response.ok) {
-        toast.success(message || 'Login successful!')
+  toast.success('Login successful!')
 
-        // Notify Navbar to refresh the login status.
-        window.dispatchEvent(new Event('auth-change'))
+  window.dispatchEvent(new Event('auth-change'))
 
-        navigate('/')
-      } else {
+  navigate('/')
+} else {
         toast.error(message || 'Login failed. Please try again.')
       }
 
